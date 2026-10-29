@@ -167,9 +167,9 @@ bool EventDevice::Open(std::string file, InputDevice dev) {
     LOG->Warn("ioctl(EVIOCGBIT(EV_KEY)): %s", strerror(errno));
   }
 
-  uint8_t event_types[EV_MAX / 8];
+  uint8_t event_types[EV_MAX / 8 + 1];
   memset(event_types, 0, sizeof(event_types));
-  if (ioctl(fd_, EVIOCGBIT(0, EV_MAX), event_types) == -1) {
+  if (ioctl(fd_, EVIOCGBIT(0, sizeof(event_types)), event_types) == -1) {
     LOG->Warn("ioctl(EV_MAX): %s", strerror(errno));
   }
 
