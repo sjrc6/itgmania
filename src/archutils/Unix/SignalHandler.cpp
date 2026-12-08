@@ -142,21 +142,10 @@ void SignalHandler::OnClose(handler h) {
   // if the unique_ptr has not been set, then enter.
   if (!saved_sigs) {
     saved_sigs.reset(new SaveSignals());
-    bool use_alt_sig_stack = true;
-
-#if defined(LINUX)
-    /* Linuxthreads (pre-NPTL) sigaltstack is broken. */
-    // TODO: check if this is still necessary
-    use_alt_sig_stack = false;
-#endif
-
     /* Allocate a separate signal stack.  This makes the crash handler work
      * if we run out of stack space. */
     const int alt_stack_size = 1024 * 64;
-    void* p = nullptr;
-    if (use_alt_sig_stack) {
-      p = CreateStack(alt_stack_size);
-    }
+    void* p = CreateStack(alt_stack_size);
 
     if (p != nullptr) {
       stack_t ss;

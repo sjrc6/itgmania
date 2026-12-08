@@ -246,6 +246,11 @@ static int GetScore(int p, int z, int64_t s, int n) {
    * changes the scoring rules slightly.
    */
 
+  // A routine chart can have no notes for the player this keeper counted.
+  if (s == 0) {
+    return 0;
+  }
+
 #if 0
 	// This is the actual method described below.
 	return p * (Z / S) * n;
